@@ -1,4 +1,4 @@
-A typical workflow for estimating transcript abundance from RNA-seq data requires mapping the paired-end reads to a cDNA reference using tools like BWA or Bowtie and then running abundance quantification tools like RSEM or Express.
+A typical workflow for estimating transcript abundance from RNA-seq data requires mapping the paired-end reads to a cDNA reference using tools like BWA or Bowtie and then running abundance quantification tools like RSEM or eXpress.
 
 BWA and Bowtie produce SAM output that is sorted by the first column, the read names.
 
@@ -14,7 +14,7 @@ Express requires sorted SAM/BAM as input and produces counts
 
     express reference.fa hits.bam
 
-It is very important that the SAM/BAM files are sorted by read name [[see here](http://bio.math.berkeley.edu/eXpress/manual.html#sam)]. If not sure whether a SAM/BAM file is sorted by read name, it can be sorted using one of these commands depending whether the input is SAM or BAM:
+It is very important that the SAM/BAM files provided to eXpress are sorted by read name [[see here](http://bio.math.berkeley.edu/eXpress/manual.html#sam)]. If not sure whether a SAM/BAM file is sorted by read name, it can be sorted using one of these commands depending whether the input is SAM or BAM:
 
     sort -k 1 hits.sam > hits.sam.sorted
     samtools sort -n hits.bam hits.sorted
