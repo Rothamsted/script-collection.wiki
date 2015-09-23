@@ -17,9 +17,9 @@ Express requires sorted SAM/BAM as input and produces counts
 It is very important that the SAM/BAM files are sorted by read name [[see here](http://bio.math.berkeley.edu/eXpress/manual.html#sam)]. If not sure whether a SAM/BAM file is sorted by read name, this can be done with one of these commands depending on the input is SAM or BAM:
 
     sort -k 1 hits.sam > hits.sam.sorted
-    samtools -n sort hits.bam hits.sorted
+    samtools sort -n hits.bam hits.sorted
 
-The default behavior of samtools is to sort a BAM file by chromosome coordinates (not read names). Which bizzarely produces much smaller output files, half the size of the original BAM file.
+The default behavior of *samtools sort* is to sort a BAM file by chromosome coordinates (not read names). Which bizzarely produces much smaller output files, half the size of the original BAM file.
 
     samtools sort hits.bam hits.bam.coord_sorted
 
