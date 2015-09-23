@@ -23,6 +23,6 @@ The default behavior of *samtools sort* is to sort a BAM file by chromosome coor
 
     samtools sort hits.bam hits.bam.coord_sorted
 
-**Using express on coordinate-sorted SAM/BAM files produces completely different (wrong) results!**
+Using eXpress on **coordinate-sorted** SAM/BAM input files produces completely different (**wrong**) results!
 
 Unfortunately running BWA (toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.3.1) or Bowtie2 (toolshed.g2.bx.psu.edu/repos/devteam/bowtie2/bowtie2/0.6) in Galaxy not only runs BWA/Bowtie2 but also automatically converts the SAM to BAM, and sorts the BAM file by chromosome coordinates with the default _samtools sort_ command. So why does Galaxy want to sort the BAM file by chromosome coordinates? Because this is the required input for most visualization tools like IGV and Tablet. Galaxy wants to be helpful here and automate some steps but unfortunately this is not compatible with eXpress.
