@@ -2,27 +2,27 @@ A typical workflow for estimating transcript abundance from RNA-seq data require
 
 BWA and Bowtie produce SAM output that is sorted by the first column, the read names.
 
-    bwa mem reference.fa reads1.fq reads2.fq > out.sam
-    bowtie2 reference.fa reads1.fq reads2.fq > out.sam
+    bwa mem reference.fa reads1.fq reads2.fq > hits.sam
+    bowtie2 reference.fa reads1.fq reads2.fq > hits.sam
 
 
 This can be converted to BAM, a binary version of SAM, to save space.
 
-    samtools view -Sb out.sam > out.bam
+    samtools view -Sb hits.sam > hits.bam
 
 Express requires sorted SAM/BAM as input and produces counts
 
-    express reference.fa out.bam
+    express reference.fa hits.bam
 
 It is very important that the SAM/BAM files are sorted by read name [[see here](http://bio.math.berkeley.edu/eXpress/manual.html#sam)]. If not sure whether a SAM/BAM file is sorted by read name, this can be done with one of these commands depending on the input is SAM or BAM:
 
-    sort -k 1 out.sam
-    samtools -n sort out.bam
+    sort -k 1 hits.sam > hits.sam.sorted
+    samtools -n sort hits.bam hits.sorted
 
-The default behavior of samtools is to sort a BAM file by chromosomal coordinates (not read names). Which bizzarely produces much smaller output files, half the size of the original BAM file.
+The default behavior of samtools is to sort a BAM file by chromosome coordinates (not read names). Which bizzarely produces much smaller output files, half the size of the original BAM file.
 
-    samtools sort out.bam out.sort.bam
+    samtools sort hits.bam hits.bam.coord_sorted
 
-Using express on coordinate sorted SAM/BAM files produces completely different (wrong) results!
+Using express on coordinate-sorted SAM/BAM files produces completely different (wrong) results!
 
 Unfortunately running BWA (toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.3.1) or Bowtie2 (toolshed.g2.bx.psu.edu/repos/devteam/bowtie2/bowtie2/0.6) in Galaxy not only runs BWA/Bowtie2 but also automatically converts the SAM to BAM, and sorts the BAM file by chromosome coordinates with the default _samtools sort_ command. So why does Galaxy want to sort the BAM file by chromosome coordinates? Because this is the required input for most visualization tools like IGV and Tablet. Galaxy wants to be helpful here and automate some steps but unfortunately this is not cmpatible with eXpress.
