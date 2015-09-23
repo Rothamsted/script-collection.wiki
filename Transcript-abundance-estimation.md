@@ -15,6 +15,7 @@ Express requires sorted SAM/BAM as input and produces counts
     express reference.fa out.bam
 
 It is very important that the SAM/BAM files are sorted by read name [[see here](http://bio.math.berkeley.edu/eXpress/manual.html#sam)]. If not sure whether a SAM/BAM file is sorted by read name, this can be done with one of these commands depending on the input is SAM or BAM:
+
     sort -k 1 out.sam
     samtools -n sort out.bam
 
