@@ -22,5 +22,5 @@ This means for the time being the sorted BAM files **must** be reshuffled again 
 
     samtools -n sort hits.sorted.bam hits
 
-This is very ineffective and slow way of doing things. Galaxy developers have promised to provide a fix for it by allowing to choose between sorted or random output types when running the BWA/Bowtie mapping.
+This is a very ineffective and slow way of doing things. Galaxy developers have promised to provide a fix for it by allowing to choose between sorted or random output types when running the BWA/Bowtie mapping.
 
