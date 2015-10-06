@@ -18,7 +18,7 @@ Running BWA (toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.3.1) or Bowtie2 
 
 So why does Galaxy want to sort the BAM file by chromosome coordinates? Because this is the required input for most visualization tools like IGV and Tablet. Galaxy wants to be helpful here with automating several steps, however, the output is unfortunately not compatible with eXpress, Salmon and RSEM.
 
-This means for the time being the sorted BAM files **must** be reshuffled again in order to be used in eXpress. The easiest way of doing this in Galaxy is to use the *samtools_sort* tool with the parameter (-n read name). This basically converts the coordinate-sorted BAM back to a "randomly-ordered" BAM file.
+This means for the time being the sorted BAM files **must** be reshuffled again in order to be used in EM-based methods. The easiest way of doing this in Galaxy is to use the *samtools_sort* tool with the parameter (-n read name). This basically converts the coordinate-sorted BAM back to a "randomly-ordered" BAM file.
 
     samtools -n sort hits.sorted.bam hits
 
