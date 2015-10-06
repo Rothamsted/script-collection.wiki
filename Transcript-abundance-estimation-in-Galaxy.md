@@ -1,4 +1,4 @@
-A typical workflow for estimating transcript abundance from RNA-seq data requires mapping the paired-end reads to a cDNA reference using tools like BWA or Bowtie and then running EM-based quantification tools like RSEM, Salmon or eXpress. One of the fundamental assumptions of such EM-based inference methods is that observations (i.e. reads or alignments) are made “at random”. This means, for example, that alignments should not be sorted by target or position [see [here](http://bio.math.berkeley.edu/eXpress/manual.html#sam) or [here] (http://sailfish.readthedocs.org/en/latest/salmon.html#using-salmon)]. Using coordinate sorted alignments would produce completely wrong transcript abundances.
+A typical workflow for estimating transcript abundance from RNA-seq data requires mapping the reads to a transcript reference using tools like BWA or Bowtie and then running EM-based quantification tools like RSEM, Salmon or eXpress. One of the fundamental assumptions of such EM-based inference methods is that observations (i.e. reads or alignments) are made “at random”. This means, for example, that alignments should not be sorted by target or position [see [here](http://bio.math.berkeley.edu/eXpress/manual.html#sam) or [here] (http://sailfish.readthedocs.org/en/latest/salmon.html#using-salmon)]. Using coordinate sorted alignments would produce completely wrong transcript abundances.
 
 BWA and Bowtie produce unsorted, random SAM output. In the case of paired-end data, the pairs occur together, but are still in a random order with respect to the target transcripts.
 
@@ -18,9 +18,9 @@ Running BWA (toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.3.1) or Bowtie2 
 
 So why does Galaxy want to sort the BAM file by chromosome coordinates? Because this is the required input for most visualization tools like IGV and Tablet. Galaxy wants to be helpful here with automating several steps, however, the output is unfortunately not compatible with eXpress, Salmon and RSEM.
 
-This means for the time being the sorted BAM files need to be reshuffled again. The easiest way of doing this in Galaxy is to use the *samtools_sort* tool with the parameter (-n read name). This basically converts the coordinate sorted BAM back to a "randomly" ordered BAM file.
+This means for the time being the sorted BAM files need to be reshuffled again in order to be used in eXpress. The easiest way of doing this in Galaxy is to use the *samtools_sort* tool with the parameter (-n read name). This basically converts the coordinate-sorted BAM back to a "randomly-ordered" BAM file.
 
     samtools -n sort hits.sorted.bam hits
 
-Galaxy developers have promised to provide a fix for this by allowing to choose between sorted or random output types when running the BWA/Bowtie mapping.
+This is very ineffective and slow way of doing things. Galaxy developers have promised to provide a fix for it by allowing to choose between sorted or random output types when running the BWA/Bowtie mapping.
 
