@@ -1,30 +1,26 @@
-A typical workflow for estimating transcript abundance from RNA-seq data requires mapping the paired-end reads to a cDNA reference using tools like BWA or Bowtie and then running abundance quantification tools like RSEM or eXpress.
+A typical workflow for estimating transcript abundance from RNA-seq data requires mapping the paired-end reads to a cDNA reference using tools like BWA or Bowtie and then running EM-based quantification tools like RSEM, Salmon or eXpress. One of the fundamental assumptions of such EM-based inference methods is that observations (i.e. reads or alignments) are made “at random”. This means, for example, that alignments should not be sorted by target or position [see [here](http://bio.math.berkeley.edu/eXpress/manual.html#sam) or [here] (http://sailfish.readthedocs.org/en/latest/salmon.html#using-salmon)]. Using coordinate sorted alignments would produce completely wrong transcript abundances.
 
-BWA and Bowtie produce SAM output that is sorted by the first column, the read names.
+BWA and Bowtie produce unsorted, random SAM output. In the case of paired-end data, the pairs occur together, but are still in a random order with respect to the target transcripts.
 
     bwa mem reference.fa reads1.fq reads2.fq > hits.sam
     bowtie2 reference.fa reads1.fq reads2.fq > hits.sam
 
 
-This can be converted to BAM, a binary version of SAM, to save space.
-
-    samtools view -Sb hits.sam > hits.bam
-
-Express requires SAM/BAM as input and produces counts
+Express requires random SAM/BAM as input and produces counts
 
     express reference.fa hits.bam
 
-It is important that the SAM/BAM files provided to eXpress are sorted by read name [see [here](http://bio.math.berkeley.edu/eXpress/manual.html#sam) or [here] (http://sailfish.readthedocs.org/en/latest/salmon.html#using-salmon)]. If not sure whether a SAM/BAM file is sorted by read name, it can be sorted using one of these commands depending whether the input is SAM or BAM:
 
-    sort -k 1 hits.sam > hits.sam.sorted
-    samtools sort -n hits.bam hits.sorted
+Running BWA (toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.3.1) or Bowtie2 (toolshed.g2.bx.psu.edu/repos/devteam/bowtie2/bowtie2/0.6) in Galaxy not only runs BWA/Bowtie2 but also automatically converts the SAM to BAM, and sorts the BAM file by chromosome coordinates with the default _samtools sort_ command. 
 
-The default behavior of *samtools sort* is to sort a BAM file by chromosome coordinates (not read names).
+    samtools view -Sb hits.sam > hits.bam
+    samtools sort hits.bam hits.sorted
 
-    samtools sort hits.bam hits.bam.coord_sorted
+So why does Galaxy want to sort the BAM file by chromosome coordinates? Because this is the required input for most visualization tools like IGV and Tablet. Galaxy wants to be helpful here with automating several steps, however, the output is unfortunately not compatible with eXpress, Salmon and RSEM.
 
-Using eXpress on **coordinate-sorted** SAM/BAM input files produces completely different (**wrong**) results!
+This means for the time being the sorted BAM files need to be reshuffled again. The easiest way of doing this in Galaxy is to use the *samtools_sort* tool with the parameter (-n read name). This basically converts the coordinate sorted BAM back to a "randomly" ordered BAM file.
 
-Running BWA (toolshed.g2.bx.psu.edu/repos/devteam/bwa/bwa_mem/0.3.1) or Bowtie2 (toolshed.g2.bx.psu.edu/repos/devteam/bowtie2/bowtie2/0.6) in Galaxy not only runs BWA/Bowtie2 but also automatically converts the SAM to BAM, and sorts the BAM file by chromosome coordinates with the default _samtools sort_ command. So why does Galaxy want to sort the BAM file by chromosome coordinates? Because this is the required input for most visualization tools like IGV and Tablet. Galaxy wants to be helpful here with automating several steps, however, the output is unfortunately not compatible with eXpress.
+    samtools -n sort hits.sorted.bam hits
 
-We have decided to remove the *samtools sort* steps in BWA and Bowtie2 of our Galaxy instance. I wondered what others think? Should Galaxy bwa/bowtie2 wrappers re-sort the SAM output based on chromosome coordinates, without telling the user?
+Galaxy developers have promised to provide a fix for this by allowing to choose between sorted or random output types when running the BWA/Bowtie mapping.
+
